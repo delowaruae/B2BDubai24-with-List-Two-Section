@@ -3,1230 +3,1003 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>B2BDubai24.com - Connecting Buyers</title>
+    <title>B2B24 - Connecting Buyers & Suppliers</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <style>
+        :root {
+            --primary-yellow: #FFEB00;
+            --dark-blue: #0F172A;
+            --text-dark: #334155;
+            --text-light: #64748B;
+            --border-color: #E2E8F0;
+            --bg-light: #F8FAFC;
+            --accent-red: #DC2626;
+            --maroon-banner: #7A0616;
+            --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: Arial, sans-serif;
+            font-family: 'Inter', sans-serif;
         }
 
         body {
-            background-color: #f4f7f6;
-            color: #333;
+            background-color: #f4f5f7;
+            color: var(--text-dark);
+            overflow-x: hidden;
         }
 
-        /* --- Top Yellow Bar --- */
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* ==========================================================================
+           1. TOP UTILITY BAR
+           ========================================================================== */
         .top-bar {
-            background-color: #fffb00;
-            padding: 8px 40px;
+            background-color: #FFF;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 13px;
+            color: #333;
+            padding: 10px 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 13px;
-            font-weight: bold;
         }
+
         .top-bar-right {
             display: flex;
-            gap: 20px;
             align-items: center;
+            gap: 20px;
         }
+
         .top-bar-right a {
-            text-decoration: none;
-            color: #000;
+            transition: var(--transition-smooth);
         }
+
+        .top-bar-right a:hover {
+            color: var(--accent-red);
+        }
+
         .join-free-btn {
             background-color: #000;
             color: #fff !important;
-            padding: 6px 15px;
+            padding: 5px 16px;
             border-radius: 20px;
-            text-decoration: none;
+            font-weight: 600;
+            font-size: 12px;
+            transition: var(--transition-smooth);
         }
 
-        /* --- Main Header / Navigation --- */
-        .main-header {
-            background-color: #fff;
-            padding: 15px 40px;
+        .join-free-btn:hover {
+            background-color: #333;
+        }
+
+        /* ==========================================================================
+           2. MAIN NAVBAR WITH CONSOLE SEARCH ENGINE (YELLOW)
+           ========================================================================== */
+        .main-nav {
+            background-color: var(--primary-yellow);
+            padding: 10px 20px;
             display: flex;
-            align-items: center;
             justify-content: space-between;
-            border-bottom: 1px solid #e0e0e0;
-        }
-        .logo-area {
-            display: flex;
             align-items: center;
-            gap: 8px;
-        }
-        
-        /* Interlocking Circles Icon using CSS */
-        .logo-circles {
-            display: flex;
             position: relative;
-            width: 32px;
-            height: 20px;
-        }
-        .circle-blue, .circle-orange {
-            width: 20px;
-            height: 20px;
-            border: 4px solid #0044ff;
-            border-radius: 50%;
-            position: absolute;
-        }
-        .circle-orange {
-            border-color: #ff3c00;
-            left: 12px;
+            gap: 20px;
         }
 
-        .logo-text h1 {
-            font-size: 18px;
+        .logo-wrap {
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .logo-text {
+            font-size: 28px;
             font-weight: 800;
-            color: #0a1931;
-            letter-spacing: 0.5px;
-            margin-left: 5px;
-        }
-        .logo-text p {
-            font-size: 11px;
-            color: #777;
-            margin-left: 5px;
+            color: #000;
+            line-height: 1;
         }
 
-        /* Search Bar Setup */
-        .search-container {
-            display: flex;
-            align-items: center;
-            border: 2px solid #0044ff;
-            border-radius: 6px;
-            background: #fff;
-            width: 45%;
+        .logo-subtext {
+            font-size: 11px;
+            color: #555;
+            font-weight: 500;
+            margin-top: 2px;
         }
-        .category-dropdown {
-            padding: 10px 15px;
-            font-size: 14px;
-            font-weight: bold;
-            border-right: 1px solid #ccc;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-        .category-dropdown::after {
-            content: ' ▼';
-            font-size: 10px;
-        }
-        .search-input-wrapper {
-            position: relative;
+
+        /* Integrated Search Bar inside Navbar */
+        .nav-search-container {
             flex-grow: 1;
+            max-width: 580px;
+			height: 50px;
+            background-color: #FFF;
+            border-radius: 30px;
+            padding: 6px 18px;
             display: flex;
             align-items: center;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.06);
+            border: 1px solid rgba(0,0,0,0.1);
         }
-        .search-input-wrapper input {
+
+        .nav-search-container input {
             width: 100%;
             border: none;
-            padding: 10px 40px 10px 15px;
             outline: none;
-            font-size: 14px;
-        }
-        .search-icons {
-            position: absolute;
-            right: 10px;
-            display: flex;
-            gap: 12px;
-            color: #666;
-            cursor: pointer;
-            font-size: 14px;
-        }
-        .search-btn {
-            background-color: #0044ff;
-            color: white;
-            border: none;
-            padding: 10px 25px;
-            font-size: 14px;
-            font-weight: bold;
-            cursor: pointer;
-            border-top-right-radius: 3px;
-            border-bottom-right-radius: 3px;
+            font-size: 13px;
+            color: #333;
+            background: transparent;
         }
 
-        /* Header Right Controls */
-        .header-controls {
+        .nav-search-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .nav-search-actions i {
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-search-actions i:hover {
+            color: #000;
+        }
+
+        .nav-menu-right {
             display: flex;
             align-items: center;
             gap: 20px;
             font-size: 14px;
-            font-weight: bold;
+            font-weight: 600;
+            color: #000;
+            flex-shrink: 0;
         }
-        .nav-link { cursor: pointer; }
-        .lang-currency {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            border-left: 1px solid #ccc;
-            padding-left: 15px;
-        }
-        .flag-uae {
-            width: 20px;
-            height: 12px;
-            background: linear-gradient(to bottom, #ff0000 33.3%, #00732f 33.3%, #00732f 66.6%, #fff 66.6%);
-            position: relative;
-            display: inline-block; }
-			
-        .user-actions {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            border-left: 1px solid #ccc;
-            padding-left: 15px;   }
-			
-        .icon-badge {
-            position: relative;
-            font-size: 16px;
-            cursor: pointer; }
-			
-        .badge {
-            position: absolute;
-            top: -8px;
-            right: -8px;
-            background-color: red;
-            color: white;
-            font-size: 10px;
-            padding: 2px 5px;
-            border-radius: 50%;	}
-		
-		
 
-        /* --- Main Hero Section --- */
-        .hero-section {
+        .nav-link-item {
+            position: relative;
+            padding: 4px 0;
+        }
+
+        .nav-link-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #000;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-link-item:hover::after {
+            width: 100%;
+        }
+
+        .nav-tools-group {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .flag-dropdown {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .flag-icon-mock {
+            width: 18px;
+            height: 12px;
+            background: linear-gradient(to bottom, #ff0000 33%, #fff 33%, #fff 66%, #00ff00 66%);
+            border: 1px solid #ccc;
+        }
+
+        .tool-icon {
+            font-size: 18px;
+            position: relative;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .tool-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .badge-count {
+            position: absolute;
+            top: -6px;
+            right: -8px;
+            background-color: var(--accent-red);
+            color: #FFF;
+            font-size: 9px;
+            font-weight: 700;
+            padding: 2px 5px;
+            border-radius: 10px;
+        }
+
+        .mobile-menu-icon {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #000;
+        }
+
+        /* ==========================================================================
+           3. SECOND NAVBAR (HORIZONTAL SCROLL BAR)
+           ========================================================================== */
+        .second-navbar {
+            background-color: #FFF;
+            border-bottom: 1px solid var(--border-color);
+            padding: 10px 20px;
+            display: flex;
+            gap: 25px;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .second-navbar::-webkit-scrollbar {
+            height: 4px;
+        }
+        .second-navbar::-webkit-scrollbar-thumb {
+            background: transparent;
+            border-radius: 4px;
+        }
+        .second-navbar:hover::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+        }
+
+        .sec-nav-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #334155;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .sec-nav-link:hover {
+            color: var(--accent-red);
+        }
+
+        .sec-nav-link i {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* ==========================================================================
+           4. MAIN HERO GRID STRUCTURE
+           ========================================================================== */
+        .hero-section-grid {
             display: grid;
             grid-template-columns: 240px 1fr 240px;
             gap: 15px;
-            padding: 20px 40px;  }
+            padding: 15px;
+            max-width: 100%;
+        }
 
-        /* Left Side Categories Menu */
-        .categories-menu {
-            background: #fff;
-            border: 1px solid #e0e0e0;
-            border-radius: 4px;  }
-			
-        .menu-title {
-            font-size: 15px;
-            font-weight: bold;
-            padding: 12px 15px;
-            border-bottom: 1px solid #eee; }
-		
-		
+        /* Left Category Menu with Custom Overflown Scroll implementation */
+        .category-container {
+            background-color: #FFF;
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            height: 440px;
+        }
 
-		
-   	       /* this two code for category scrolling and auto */
-.menu-list { list-style: none; overflow-y: hidden; /* Hidden by default */ flex-grow: 1; border: 1px solid red; max-height: 400px; } 
-.categories-menu:hover .menu-list { overflow-y: auto; /* Show scroll on hover */ }
-	
-		
+        .cat-header {
+            font-size: 14px;
+            font-weight: 700;
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+            color: #000;
+        }
 
-		
-        .menu-item {
+        .cat-scroll-list {
+            overflow-y: hidden; /* Hidden by default */
+            height: 100%;
+            padding: 5px 0;
+        }
+
+        /* Shows Dynamic Scroll track on container hover elements */
+        .category-container:hover .cat-scroll-list {
+            overflow-y: auto;
+        }
+
+        .cat-scroll-list::-webkit-scrollbar {
+            width: 5px;
+        }
+        .cat-scroll-list::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .cat-scroll-list::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+
+        .cat-menu-item a {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 9px 15px;
-            font-size: 12px;
-            cursor: pointer;
-            color: #333;
-        }
-		
-				
-		
-		
-		
-		
-		
-		
-		
-		
-        .menu-item::after {
-            content: '>';
-            color: #ccc;
-            font-weight: bold;
-        }
-        .menu-item:hover {
-            background-color: #f5f5f5;
-        }
-        .menu-item.active {
-            color: red;
-            font-weight: bold;
-        }
-        .menu-item.active::after {
-            color: red;
+            padding: 10px 15px;
+            font-size: 13px;
+            color: #44546a;
+            font-weight: 500;
+            transition: var(--transition-smooth);
         }
 
-        /* Center Banner */
-        .main-banner {
-            background: linear-gradient(135deg, #1b0066 40%, #301080 100%);
-            border-radius: 4px;
-            display: flex;
+        .cat-menu-item a:hover {
+            background-color: #f8fafc;
+            color: var(--accent-red);
+            padding-left: 18px;
+        }
+
+        .cat-menu-item a i {
+            font-size: 10px;
+            opacity: 0.5;
+        }
+
+        /* Central Image Display Grid Layout */
+        .carousel-view-window {
             position: relative;
+            height: 440px;
+            background-color: #FFF;
+            border: 1px solid var(--border-color);
             overflow: hidden;
-            color: white;
         }
-        .banner-text-content {
-            width: 45%;
-            padding: 40px;
+
+        .carousel-container-track {
             display: flex;
-            flex-direction: column;
-            justify-content: center;
-            z-index: 2;
+            width: 300%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .banner-text-content h2 {
-            font-size: 38px;
-            font-weight: 800;
-            line-height: 1.1;
-            margin-bottom: 15px;
-            text-transform: uppercase;
-        }
-        .banner-text-content p {
-            font-size: 24px;
-            font-weight: bold;
-            margin-bottom: 30px;
-        }
-        .shop-now-btn {
-            background: white;
-            color: #1b0066;
-            padding: 12px 30px;
-            border-radius: 25px;
-            font-weight: bold;
-            text-decoration: none;
-            width: max-content;
-            font-size: 15px;
-        }
-        .banner-image-content {
-            width: 55%;
-            background-image: url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80');
+
+        .main-hero-slide {
+            width: 33.3333%;
+            height: 100%;
+            position: relative;
             background-size: cover;
             background-position: center;
-            position: relative;
+            display: flex;
+            align-items: center;
         }
-        .banner-image-content::before {
+
+        /* Split Screen Angle Graphic Backdrop Overlay */
+        .main-hero-slide::before {
             content: '';
             position: absolute;
             top: 0;
-            left: -50px;
-            width: 100px;
+            left: 0;
+            width: 48%;
             height: 100%;
-            background: #1b0066;
-            transform: skewX(-15deg);
+            background: linear-gradient(135deg, #1d1045 0%, #0d0626 100%);
+            transform: skewX(-8deg);
+            transform-origin: top left;
+            z-index: 1;
         }
-        .slider-dots {
+
+        .slide-inner-content {
+            position: relative;
+            z-index: 2;
+            color: #FFF;
+            padding-left: 40px;
+            max-width: 380px;
+            text-align: left;
+        }
+
+        .slide-inner-content h1 {
+            font-size: 32px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .slide-inner-content p {
+            font-size: 16px;
+            font-weight: 600;
+            color: #FFF;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        .shop-btn-link {
+            display: inline-block;
+            background-color: #FFF;
+            color: #000;
+            padding: 10px 28px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: var(--transition-smooth);
+        }
+
+        .shop-btn-link:hover {
+            background-color: var(--primary-yellow);
+            transform: translateY(-2px);
+        }
+
+        /* Slider Controls indicator dots */
+        .indicator-dots-group {
             position: absolute;
             bottom: 15px;
-            left: 40%;
+            left: 25%;
+            z-index: 5;
             display: flex;
-            gap: 8px;
+            gap: 6px;
         }
-        .dot {
-            width: 8px;
-            height: 8px;
-            background: rgba(255,255,255,0.4);
+
+        .dot-node {
+            width: 7px;
+            height: 7px;
             border-radius: 50%;
+            background-color: rgba(255,255,255,0.4);
+            cursor: pointer;
+            transition: var(--transition-smooth);
         }
-        .dot.active {
-            background: white;
+
+        .dot-node.active-state {
+            background-color: #FFF;
             width: 18px;
             border-radius: 4px;
         }
 
-        /* Right Side 'You May Like' */
-        .side-panel {
-            background: #fff;
-            border: 1px solid #e0e0e0;
-            border-radius: 4px;
+
+
+/* Right Sidebar Component layout */
+        .right-search-sidebar {
+      background-color: #FFF;
+            border: 1px solid var(--border-color);
             padding: 15px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-        }
-        .panel-title {
-            font-size: 14px;
-            font-weight: bold;
-            margin-bottom: 12px;
-        }
-        .product-item {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 12px;
-            align-items: center;
-        }
-        .product-thumb {
-            width: 60px;
-            height: 60px;
-            background-color: #eee;
-            border-radius: 4px;
-            background-image: url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=150&q=80');
-            background-size: cover;
-        }
-        .product-info h4 {
-            font-size: 13px;
-            font-weight: bold;
-            margin-bottom: 2px;
-        }
-        .product-info p {
-            font-size: 11px;
-            color: #777;
-        }
-        .post-request-btn {
-            border: 1px solid red;
-            color: red;
-            text-align: center;
-            padding: 8px;
-            border-radius: 4px;
-            font-size: 13px;
-            font-weight: bold;
-            text-decoration: none;
-            display: block;
-            margin-top: 5px;
+            height: 440px;
+			border-radius:10px;
+			
         }
 
-        /* --- Verified Suppliers Section --- */
-        .suppliers-section {
-            margin: 10px 40px 30px 40px;
-            background: linear-gradient(135deg, #2b0c61 0%, #51219e 100%);
-            border-radius: 6px;
-            padding: 25px;
+        .sidebar-widget-title {
+            font-size: 15px;
+            font-weight: 700;
+            text-align: center;
+            color: #000;
+            margin-bottom: 12px;
+        }
+
+        .popular-item-row {
             display: flex;
             align-items: center;
-            gap: 20px;
+            gap:8px;
+			
+            padding:2px 1px;
+            border-bottom: 1px solid #F1F5F9;
+            transition: var(--transition-smooth);
         }
-        .suppliers-intro {
-            width: 25%;
-            color: white;
+
+        .popular-item-row:last-of-type {
+            border-bottom: none;
         }
-        .suppliers-intro h3 {
-            font-size: 26px;
-            font-weight: bold;
-            margin-bottom: 10px;
-            line-height: 1.2;
+
+        .popular-item-row:hover {
+            transform: translateX(3px);
         }
-        .suppliers-intro h3 span {
-            background-color: #0044ff;
-            padding: 2px 6px;
+
+        .row-image-placeholder {
+            width: 120px;
+            height: 80px;
+            background-color: #f1f5f9;
             border-radius: 4px;
-            font-size: 22px;
+            background-size: cover;
+            background-position: center;
+            border: 1px solid #e2e8f0;
         }
-        .suppliers-intro p {
+
+        .row-text-details h5 {
             font-size: 13px;
-            color: #ddd;
-            margin-bottom: 20px;
-            line-height: 1.4;
+            font-weight: 700;
+            color: #333;
         }
-        .explore-btn {
-            background: white;
-            color: #2b0c61;
-            padding: 10px 25px;
+
+        .row-text-details p {
+            font-size: 11px;
+            color: var(--text-light);
+            margin-top: 1px;
+        }
+
+        .post-action-btn {
+            display: block;
+            text-align: center;
+            border: 1px solid var(--accent-red);
+            color: var(--accent-red);
+            padding: 8px;
+            font-size: 12px;
+            font-weight: 700;
             border-radius: 4px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 13px;
+            transition: var(--transition-smooth);
         }
-        .suppliers-cards-container {
-            width: 75%;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
+
+        .post-action-btn:hover {
+            background-color: var(--accent-red);
+            color: #FFF;
+        }
+		
+		
+		
+		
+		
+		
+		
+
+        /* ==========================================================================
+           5. BOTTOM RAKBANK PROMO BAR CAROUSEL
+           ========================================================================== */
+        .bottom-promo-wrapper {
+            background-color: var(--maroon-banner);
+            margin: 0 15px 25px 15px;
+            position: relative;
+            height: 55px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            border-radius: 4px;
+        }
+
+        .promo-slider-track {
+            display: flex;
+            width: 200%;
+            height: 100%;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .promo-slide-frame {
+            width: 50%;
+            height: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 60px;
+            color: #FFF;
+        }
+
+        .promo-branding-side {
+            display: flex;
+            align-items: center;
             gap: 15px;
         }
-        .supplier-card {
-            background: white;
-            border-radius: 6px;
-            padding: 15px;
-        }
-        .card-header {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 10px;
-        }
-        .brand-logo {
-            width: 35px;
-            height: 35px;
-            background: #eef2f7;
+
+        .promo-arrow-action {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.2);
+            border: none;
+            color: #FFF;
+            width: 28px;
+            height: 28px;
             border-radius: 50%;
+            cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: bold;
-            color: #00a2ff;
-            font-size: 12px;
-            border: 1px solid #ddd;
+            z-index: 5;
         }
-        .brand-name {
+
+        .promo-arrow-action:hover {
+            background: rgba(0,0,0,0.5);
+        }
+
+        .promo-arrow-action.left-dir { left: 15px; }
+        .promo-arrow-action.right-dir { right: 15px; }
+
+        .brand-logo-text {
+            font-weight: 800;
+            font-size: 16px;
+        }
+
+        .brand-logo-text span {
+            font-weight: 400;
+            opacity: 0.8;
+        }
+
+        .brand-message-split {
+            border-left: 1px solid rgba(255,255,255,0.3);
+            padding-left: 15px;
             font-size: 13px;
-            font-weight: bold;
-            color: #222;
-            line-height: 1.2;
         }
-        .tags {
+
+        .brand-message-split strong {
+            font-weight: 700;
+        }
+
+        .promo-mid-desc {
+            font-size: 13px;
+        }
+
+        .promo-code-terminal {
             display: flex;
-            gap: 5px;
-            margin-bottom: 8px;
+            align-items: center;
+            gap: 12px;
         }
-        .tag {
-            font-size: 10px;
-            background-color: #eef5ff;
-            color: #0066ff;
-            padding: 2px 6px;
-            border-radius: 3px;
-            font-weight: bold;
-        }
-        .location {
+
+        .code-pill {
+            background-color: #FFF;
+            color: #000;
+            padding: 4px 12px;
             font-size: 11px;
-            color: #777;
-            margin-bottom: 12px;
-        }
-        .product-preview-gallery {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            background: #f8fafc;
-            padding: 10px;
-            border-radius: 4px;
-        }
-        .preview-img-laptop {
-            width: 50px;
-            height: 35px;
-            background: #cbd5e1;
+            font-weight: 700;
             border-radius: 2px;
         }
-        .preview-img-phone {
-            width: 25px;
-            height: 45px;
-            background: #3b82f6;
-            border-radius: 4px;
+
+        .ts-apply {
+            font-size: 9px;
+            opacity: 0.6;
         }
-        .preview-img-watch {
-            width: 25px;
-            height: 25px;
-            background: #1e293b;
-            border-radius: 50%;
+
+        /* ==========================================================================
+           RESPONSIVE RE-SCHEDULING RULES (MOBILE PHONES / VIEWPORTS)
+           ========================================================================== */
+        @media (max-width: 1024px) {
+            .hero-section-grid {
+                grid-template-columns: 1fr;
+            }
+            .category-container, .right-search-sidebar {
+                display: none; 
+            }
+        }
+
+        @media (max-width: 768px) {
+            .top-bar {
+                display: none;
+            }
+
+            .main-nav {
+                flex-wrap: wrap;
+                padding: 10px 15px;
+            }
+
+            .mobile-menu-icon {
+                display: block;
+                order: 1;
+            }
+
+            .logo-wrap {
+                order: 2;
+            }
+
+            /* Search bar re-aligns gracefully underneath logo on tight viewports */
+            .nav-search-container {
+                order: 4;
+                width: 100%;
+                max-width: 100%;
+                margin-top: 8px;
+            }
+
+            .nav-menu-right {
+                order: 3;
+                position: fixed;
+                top: 104px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 104px);
+                background-color: #FFF;
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 25px;
+                gap: 18px;
+                box-shadow: 4px 0 10px rgba(0,0,0,0.1);
+                transition: var(--transition-smooth);
+                z-index: 999;
+            }
+
+            .nav-menu-right.drawer-open {
+                left: 0;
+            }
+
+            .nav-tools-group {
+                flex-direction: column;
+                align-items: flex-start;
+                width: 100%;
+                gap: 18px;
+                padding-left: 0;
+                padding-top: 15px;
+                border-top: 1px solid var(--border-color);
+            }
+
+            .carousel-view-window {
+                height: 280px;
+            }
+
+            .main-hero-slide::before {
+                width: 65%;
+            }
+
+            .slide-inner-content h1 {
+                font-size: 22px;
+            }
+
+            .bottom-promo-wrapper {
+                height: auto;
+                padding: 12px 0;
+            }
+
+            .promo-slide-frame {
+                flex-direction: column;
+                gap: 8px;
+                text-align: center;
+                padding: 0 40px;
+            }
+
+            .promo-branding-side {
+                flex-direction: column;
+                gap: 2px;
+            }
+
+            .brand-message-split {
+                border-left: none;
+                padding-left: 0;
+            }
         }
     </style>
 </head>
 <body>
 
-    <div class="top-bar">
+    <header class="top-bar">
         <div>Welcome to B2BDubai24.com</div>
         <div class="top-bar-right">
-            <a href="mailto:info@b2bdubai24.com">info@b2bdubai24.com</a>
+            <a href="mailto:info@b2bdubai24.com"><i class="fa-regular fa-envelope"></i> info@b2bdubai24.com</a>
             <a href="#">Help Center</a>
             <a href="#">About Us</a>
             <a href="#">Contact Us</a>
             <a href="#" class="join-free-btn">Join Free</a>
         </div>
-    </div>
-
-    <header class="main-header">
-        <div class="logo-area">
-            <div class="logo-circles">
-                <div class="circle-blue"></div>
-                <div class="circle-orange"></div>
-            </div>
-            <div class="logo-text">
-                <h1>CONNECTING BUYERS</h1>
-                <p>Connecting buyers</p>
-            </div>
-        </div>
-
-        <div class="search-container">
-            <div class="category-dropdown">
-                All Category
-            </div>
-            <div class="search-input-wrapper">
-                <input type="text" placeholder="Search products, brands, or trade leads...">
-                <div class="search-icons">
-                    <span>📷</span>
-                    <span>🎙️</span>
-                </div>
-            </div>
-            <button class="search-btn">
-                🔍 Search
-            </button>
-        </div>
-
-        <div class="header-controls">
-            <span class="nav-link">Supplier</span>
-            <span class="nav-link">Buyers</span>
-            
-            <div class="lang-currency">
-                <span class="flag-uae"></span>
-                <span>AED</span>
-                <span>🌐 EN</span>
-            </div>
-
-            <div class="user-actions">
-                <span class="nav-link">Sign In/Reg</span>
-                <span class="icon-badge">♡</span>
-                <span class="icon-badge">
-                    🔔
-                    <span class="badge">3</span>
-                </span>
-            </div>
-        </div>
     </header>
 
-    <main class="hero-section">
-        
-        <aside class="categories-menu">
-            <div class="menu-title">All Categories</div>
-            <ul class="menu-list">
-                <li class="menu-item active"><span>Consumer Electronics</span></li>
-                <li class="menu-item"><span>Mobile Electronics</span></li>
-                <li class="menu-item"><span>Smart Living Electronics</span></li>
-                <li class="menu-item"><span>Electronic Components</span></li>
-                <li class="menu-item"><span>Household & Pets</span></li>
-                <li class="menu-item"><span>Sports & Outdoors</span></li>
-                <li class="menu-item"><span>Fashion Accessories & Footwear</span></li>
-                <li class="menu-item"><span>Mobile Electronics</span></li>
-                <li class="menu-item"><span>Smart Living Electronics</span></li>
-                <li class="menu-item"><span>Electronic Components</span></li>
-                <li class="menu-item"><span>Household & Pets</span></li>
-                <li class="menu-item"><span>Sports & Outdoors</span></li>
-				<li class="menu-item"><span>Living Items</span></li>
-                    <li class="menu-item"><span>Pet Components</span></li>
-                    <li class="menu-item"><span> Tailor Household & Pets</span></li>
-                    <li class="menu-item"><span>music Sports & Outdoors</span></li>
-                    <li class="menu-item"><span>Casual Fashion Accessories & Footwear</span></li>
-                    <li class="menu-item"><span> Iphone Electronics</span></li>
-                    <li class="menu-item"><span>Green Harvest</span></li>
-                    <li class="menu-item"><span>Toys and babys</span></li>
-                    <li class="menu-item"><span>Grocery and Daily needs</span></li>
-                    <li class="menu-item"><span>Medicine and Cure</span></li>
-					
-					
-            </ul>
-        </aside>
+    <nav class="main-nav">
+        <div class="mobile-menu-icon" id="drawerTrigger">
+            <i class="fa-solid fa-bars"></i>
+        </div>
 
-        <section class="main-banner">
-            <div class="banner-text-content">
-                <h2>Furniture For Every Moment</h2>
-                <p>UPTO 35% OFF!</p>
-                <a href="#" class="shop-now-btn">Shop Now</a>
+        <div class="logo-wrap">
+            <div class="logo-text">B2B24</div>
+            <div class="logo-subtext">Connecting buyers</div>
+        </div>
+
+        <div class="nav-search-container">
+            <input type="text" placeholder="Search for products...">
+            <div class="nav-search-actions">
+                <i class=""></i>
+                <i class="fa-solid fa-microphone"></i>
+                <i class="fa-solid fa-magnifying-glass" style="color: #3b82f6;"></i>
             </div>
-            <div class="banner-image-content"></div>
+        </div>
+
+        <div class="nav-menu-right" id="mobileDrawer">
+            <a href="#" class="nav-link-item">Supplier</a>
+            <a href="#" class="nav-link-item">Buyers</a>
             
-            <div class="slider-dots">
-                <span class="dot active"></span>
-                <span class="dot"></span>
-                <span class="dot"></span>
-                <span class="dot"></span>
-                <span class="dot"></span>
-            </div>
-        </section>
-
-        <aside class="side-panel">
-            <div>
-                <div class="panel-title">You May Like</div>
+            <div class="nav-tools-group">
+                <div class="flag-dropdown">
+                    <div class="flag-icon-mock"></div>
+                    <span>AED</span>
+                    <i class="fa-solid fa-chevron-down" style="font-size:10px;"></i>
+                </div>
+                <div class="flag-dropdown">
+                    <i class="fa-solid fa-earth-americas" style="color:#333;"></i>
+                    <span>EN</span>
+                </div>
+                <a href="#" class="nav-link-item">Sign In/Reg</a>
                 
-                <div class="product-item">
-                    <div class="product-thumb"></div>
-                    <div class="product-info">
-                        <h4>Home Furniture</h4>
-                        <p>30,000+ Products</p>
-                    </div>
+                <div class="tool-icon">
+                    <i class="fa-regular fa-heart"></i>
                 </div>
-
-                <div class="product-item">
-                    <div class="product-thumb"></div>
-                    <div class="product-info">
-                        <h4>Home Furniture</h4>
-                        <p>30,000+ Products</p>
-                    </div>
-                </div>
-				   <div class="product-item">
-                    <div class="product-thumb"></div>
-                    <div class="product-info">
-                        <h4>Home Furniture</h4>
-                        <p>30,000+ Products</p>
-                    </div>
-                </div>
-
-                <div class="product-item">
-                    <div class="product-thumb"></div>
-                    <div class="product-info">
-                        <h4>Home Furniture</h4>
-                        <p>30,000+ Products</p>
-                    </div>
+                <div class="tool-icon">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="badge-count">3</span>
                 </div>
             </div>
+        </div>
+    </nav>
 
-            <a href="#" class="post-request-btn">Post Your Request Now</a>
+    <div class="second-navbar">
+        <div class="sec-nav-link"><i class="fa-solid fa-microchip"></i> Components</div>
+        <div class="sec-nav-link"><i class="fa-solid fa-clock"></i> Smart Wearables</div>
+        <div class="sec-nav-link"><i class="fa-solid fa-gamepad"></i> Gaming Hub</div>
+        <div class="sec-nav-link"><i class="fa-solid fa-camera"></i> Cameras & Optics</div>
+        <div class="sec-nav-link"><i class="fa-solid fa-couch"></i> Household & Pets</div>
+        <div class="sec-nav-link"><i class="fa-solid fa-laptop"></i> Electronics</div>
+        <div class="sec-nav-link"><i class="fa-solid fa-mobile-screen-button"></i> Mobile Phones</div>
+        <div class="sec-nav-link"><i class="fa-solid fa-shirt"></i> Fashion & Apparel</div>
+    </div>
+
+    <div class="hero-section-grid">
+        
+        <aside class="category-container">
+            <div class="cat-header">All Categories</div>
+            <div class="cat-scroll-list">
+                <div class="cat-menu-item"><a href="#" style="color: var(--accent-red); font-weight:700;">Consumer Electronics <i class="fa-solid fa-chevron-right"></i></a></div>
+                <div class="cat-menu-item"><a href="#">Mobile Electronics <i class="fa-solid fa-chevron-right"></i></a></div>
+                <div class="cat-menu-item"><a href="#">Smart Living Electronics <i class="fa-solid fa-chevron-right"></i></a></div>
+                <div class="cat-menu-item"><a href="#">Electronic Components <i class="fa-solid fa-chevron-right"></i></a></div>
+                <div class="cat-menu-item"><a href="#">Household & Pets <i class="fa-solid fa-chevron-right"></i></a></div>
+                <div class="cat-menu-item"><a href="#">Sports & Outdoors <i class="fa-solid fa-chevron-right"></i></a></div>
+                <div class="cat-menu-item"><a href="#">Fashion Accessories & Footwear <i class="fa-solid fa-chevron-right"></i></a></div>
+                <div class="cat-menu-item"><a href="#">Mobile Electronics <i class="fa-solid fa-chevron-right"></i></a></div>
+                <div class="cat-menu-item"><a href="#">Smart Living Electronics <i class="fa-solid fa-chevron-right"></i></a></div>
+                <div class="cat-menu-item"><a href="#">Electronic Components <i class="fa-solid fa-chevron-right"></i></a></div>
+                <div class="cat-menu-item"><a href="#">Household & Pets <i class="fa-solid fa-chevron-right"></i></a></div>
+                <div class="cat-menu-item"><a href="#">Sports & Outdoors <i class="fa-solid fa-chevron-right"></i></a></div>
+                <div class="cat-menu-item"><a href="#">Living Items <i class="fa-solid fa-chevron-right"></i></a></div>
+                <div class="cat-menu-item"><a href="#">Pet Components <i class="fa-solid fa-chevron-right"></i></a></div>
+            </div>
         </aside>
-    </main>
+
+        <main class="carousel-view-window">
+            <div class="carousel-container-track" id="heroTrack">
+                <div class="main-hero-slide" style="background-image: url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1000&q=80');">
+                    <div class="slide-inner-content">
+                        <h1>FURNITURE FOR EVERY MOMENT</h1>
+                        <p>UPTO 35% OFF!</p>
+                        <a href="#" class="shop-btn-link">Shop Now</a>
+                    </div>
+                </div>
+                <div class="main-hero-slide" style="background-image: url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1000&q=80');">
+                    <div class="slide-inner-content">
+                        <h1>BULK SOURCING SIMPLIFIED</h1>
+                        <p>DIRECT SUPPLIER RATES</p>
+                        <a href="#" class="shop-btn-link">Learn More</a>
+                    </div>
+                </div>
+                <div class="main-hero-slide" style="background-image: url('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=80');">
+                    <div class="slide-inner-content">
+                        <h1>GLOBAL B2B MARKETPLACE</h1>
+                        <p>FAST TRACK LOGISTICS</p>
+                        <a href="#" class="shop-btn-link">Browse Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="indicator-dots-group">
+                <div class="dot-node active-state" onclick="shiftToSlide(0)"></div>
+                <div class="dot-node" onclick="shiftToSlide(1)"></div>
+                <div class="dot-node" onclick="shiftToSlide(2)"></div>
+            </div>
+        </main>
 
 
-<!-- ads start---->
 
- 
-<div class="rb-ads-viewport-container" style="max-width: 1440px; margin: 24px auto; width: 100%; padding: 0 40px; box-sizing: border-box; font-family: 'Inter', Arial, sans-serif; select-none;">
-  <div class="rb-ads-stage-window" style="position: relative; width: 100%; height: 90px; border-radius: 6px; overflow: hidden; background-color: #8b1522; box-sizing: border-box;">
-    
-    <style>
-      .rb-ads-stage-window .rb-nav-trigger {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 44px;
-        height: 44px;
-        background-color: rgba(255, 255, 255, 0.25);
-        border: none;
-        border-radius: 50%;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 25;
-        transition: background-color 0.2s, transform 0.2s;
-      }
-      .rb-ads-stage-window .rb-nav-trigger:hover {
-        background-color: rgba(255, 255, 255, 0.4);
-      }
-      .rb-ads-stage-window .rb-left-arrow-click { left: 16px; }
-      .rb-ads-stage-window .rb-right-arrow-click { right: 16px; }
+<aside class="right-search-sidebar">
+            <div>
+                <div class="sidebar-widget-title">Popular Search</div>
+                
+                <div class="popular-item-row">
+                    <div class="row-image-placeholder" style="background-image: url('https://i.ibb.co/JW3HXrqB/93c69f40-9322-4309-8142-d886a54aad5f-h.jpg');"></div>
+                    <div class="row-text-details">
+                        <h5>Home Furniture</h5>
+                        <p>30,000+ Products</p>
+                    </div>
+                </div>
 
-      /* Pure CSS minimal inline graphic shapes for arrow headers */
-      .rb-ads-stage-window .rb-arrow-shape-left {
-        width: 12px;
-        height: 12px;
-        border-left: 2.5px solid #000000;
-        border-bottom: 2.5px solid #000000;
-        transform: rotate(45deg);
-        margin-left: 4px;
-      }
-      .rb-ads-stage-window .rb-arrow-shape-right {
-        width: 12px;
-        height: 12px;
-        border-right: 2.5px solid #000000;
-        border-top: 2.5px solid #000000;
-        transform: rotate(45deg);
-        margin-right: 4px;
-      }
+                <div class="popular-item-row">
+                    <div class="row-image-placeholder" style="background-image: url('https://i.ibb.co/4w5qpf5t/images-1.jpg');"></div>
+                    <div class="row-text-details">
+                        <h5>Home Furniture</h5>
+                        <p>30,000+ Products</p>
+                    </div>
+                </div>
 
-      /* Infinite Horizontal Translation Track Animation Wrapper */
-      .rb-ads-carousel-track-wrapper {
-        display: flex;
-        width: 300%;
-        height: 100%;
-        animation: automatedAdSlideLoop 15s infinite ease-in-out;
-      }
-      .rb-ads-slide-deck-node {
-        width: 33.3333%;
-        height: 100%;
-        background: linear-gradient(90deg, #9e1b29 0%, #73101b 50%, #540911 100%);
-        display: grid;
-        grid-template-columns: 1fr max-content 1.2fr max-content max-content;
-        align-items: center;
-        padding: 0 80px;
-        box-sizing: border-box;
-        position: relative;
-      }
+                <div class="popular-item-row">
+                    <div class="row-image-placeholder" style="background-image: url('https://i.ibb.co/RGnzTV70/banner.png');"></div>
+                    <div class="row-text-details">
+                        <h5>Home Furniture</h5>
+                        <p>30,000+ Products</p>
+                    </div>
+                </div>
+				
+				        <div class="popular-item-row">
+                    <div class="row-image-placeholder" style="background-image: url('https://i.ibb.co/JW3HXrqB/93c69f40-9322-4309-8142-d886a54aad5f-h.jpg');"></div>
+                    <div class="row-text-details">
+                        <h5>Home Furniture</h5>
+                        <p>30,000+ Products</p>
+                    </div>
+                </div>
+            </div>
 
-      /* Unified Static Pagination Indicators Overlay HUD Grid */
-      .rb-ads-pagination-bar-hud {
-        position: absolute;
-        bottom: 12px;
-        left: 58%;
-        transform: translateX(-50%);
-        display: flex;
-        gap: 6px;
-        z-index: 30;
-      }
-      .rb-ads-indicator-pill-node {
-        width: 16px;
-        height: 3px;
-        background-color: rgba(255, 255, 255, 0.35);
-        border-radius: 2px;
-        animation: adPillIndicatorHighlight 15s infinite ease-in-out;
-      }
-      .rb-ads-indicator-pill-node:nth-child(1) { animation-delay: 0s; }
-      .rb-ads-indicator-pill-node:nth-child(2) { animation-delay: 5s; }
-      .rb-ads-indicator-pill-node:nth-child(3) { animation-delay: 10s; }
+            <a href="#" class="post-action-btn">Post Your Request Now</a>
+        </aside>
 
-      /* Keyframe Engines managing strict viewport transformations and sync states */
-      @keyframes automatedAdSlideLoop {
-        0%, 28% { transform: translateX(0%); }
-        33.3%, 61.3% { transform: translateX(-33.3333%); }
-        66.6%, 94.6% { transform: translateX(-66.6666%); }
-        100% { transform: translateX(0%); }
-      }
-      @keyframes adPillIndicatorHighlight {
-        0%, 28% { background-color: #ffffff; width: 24px; }
-        33.3%, 100% { background-color: rgba(255, 255, 255, 0.35); width: 16px; }
-      }
-    </style>
-
-    <button type="button" class="rb-nav-trigger rb-left-arrow-click" aria-label="View Previous Promotion Layout"><span class="rb-arrow-shape-left"></span></button>
-    <button type="button" class="rb-nav-trigger rb-right-arrow-click" aria-label="View Next Promotion Layout"><span class="rb-arrow-shape-right"></span></button>
-
-    <div class="rb-ads-pagination-bar-hud">
-      <span class="rb-ads-indicator-pill-node"></span>
-      <span class="rb-ads-indicator-pill-node"></span>
-      <span class="rb-ads-indicator-pill-node"></span>
-    </div>
-
-    <div class="rb-ads-carousel-track-wrapper">
-      
-      <div class="rb-ads-slide-deck-node">
-        <div style="display: flex; align-items: center; gap: 8px;">
-          <span style="font-size: 20px; font-weight: 900; color: #ffffff; letter-spacing: -0.5px;">RAKBANK</span>
-          <span style="width: 1px; height: 32px; background-color: rgba(255, 255, 255, 0.3);"></span>
-          <div style="display: flex; flex-direction: column; color: #ffffff; line-height: 1.1;">
-            <span style="font-size: 16px; font-style: italic; font-weight: 700; font-family: 'Georgia', serif;">50 <span style="font-size: 10px; font-weight: normal; font-style: normal; font-family: sans-serif; opacity: 0.8;">years</span></span>
-            <span style="font-size: 9px; opacity: 0.75; font-weight: 500; tracking-spacing: 0.2px;">with you</span>
-          </div>
-        </div>
-
-        <div style="font-size: 20px; font-weight: 800; color: #ffffff; letter-spacing: -0.2px; padding: 0 32px;">
-          Extra 15% off*
-        </div>
-
-        <div style="position: relative; width: 140px; height: 50px; display: flex; align-items: center; margin-left: 10px;">
-          <img style="width: 62px; height: 38px; object-fit: contain; border-radius: 2px; position: absolute; left: 0; top: 12px; transform: rotate(-6deg); z-index: 5; box-shadow: 0 4px 10px rgba(0,0,0,0.3);" src="https://images.unsplash.com/photo-1542435503-956c469947f6?auto=format&fit=crop&w=120&q=80" alt="Card Tier 3">
-          <img style="width: 64px; height: 40px; object-fit: contain; border-radius: 2px; position: absolute; left: 24px; top: 6px; transform: rotate(-3deg); z-index: 6; box-shadow: 0 4px 12px rgba(0,0,0,0.35);" src="https://images.unsplash.com/photo-1589758438368-0ad531db3366?auto=format&fit=crop&w=120&q=80" alt="Card Tier 2">
-          <img style="width: 66px; height: 42px; object-fit: contain; border-radius: 2px; position: absolute; left: 52px; top: 2px; z-index: 7; box-shadow: 0 4px 14px rgba(0,0,0,0.4);" src="https://images.unsplash.com/photo-1613243555988-441166d4d6fd?auto=format&fit=crop&w=120&q=80" alt="Card Premium Tier 1">
-        </div>
-
-        <div style="font-size: 16px; font-weight: 600; color: #ffffff; padding-left: 20px; padding-right: 40px; white-space: nowrap;">
-          with RAKBANK Credit Cards
-        </div>
-
-        <div style="display: flex; align-items: center; gap: 12px; margin-left: auto;">
-          <div style="background-color: #ffffff; color: #000000; padding: 10px 24px; border-radius: 30px; font-size: 13px; font-weight: 500; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
-            Use Code: <span style="font-weight: 800;">RAK50</span>
-          </div>
-          <span style="font-size: 9px; color: rgba(255, 255, 255, 0.5); white-space: nowrap; font-weight: 500; margin-left: 4px;">*T&Cs apply</span>
-        </div>
-      </div>
-
-      <div class="rb-ads-slide-deck-node">
-        <div style="display: flex; align-items: center; gap: 8px;">
-          <span style="font-size: 20px; font-weight: 900; color: #ffffff; letter-spacing: -0.5px;">RAKBANK</span>
-          <span style="width: 1px; height: 32px; background-color: rgba(255, 255, 255, 0.3);"></span>
-          <div style="display: flex; flex-direction: column; color: #ffffff; line-height: 1.1;">
-            <span style="font-size: 16px; font-style: italic; font-weight: 700; font-family: 'Georgia', serif;">50 <span style="font-size: 10px; font-weight: normal; font-style: normal; font-family: sans-serif; opacity: 0.8;">years</span></span>
-            <span style="font-size: 9px; opacity: 0.75; font-weight: 500;">with you</span>
-          </div>
-        </div>
-        <div style="font-size: 20px; font-weight: 800; color: #ffffff; letter-spacing: -0.2px; padding: 0 32px;">
-          Up to 20% Cashback
-        </div>
-        <div style="position: relative; width: 140px; height: 50px; display: flex; align-items: center; margin-left: 10px;">
-          <img style="width: 62px; height: 38px; object-fit: contain; border-radius: 2px; position: absolute; left: 0; top: 12px; transform: rotate(-6deg); z-index: 5; box-shadow: 0 4px 10px rgba(0,0,0,0.3);" src="https://images.unsplash.com/photo-1542435503-956c469947f6?auto=format&fit=crop&w=120&q=80" alt="Card Alternative Tier 3">
-          <img style="width: 64px; height: 40px; object-fit: contain; border-radius: 2px; position: absolute; left: 24px; top: 6px; transform: rotate(-3deg); z-index: 6; box-shadow: 0 4px 12px rgba(0,0,0,0.35);" src="https://images.unsplash.com/photo-1589758438368-0ad531db3366?auto=format&fit=crop&w=120&q=80" alt="Card Alternative Tier 2">
-          <img style="width: 66px; height: 42px; object-fit: contain; border-radius: 2px; position: absolute; left: 52px; top: 2px; z-index: 7; box-shadow: 0 4px 14px rgba(0,0,0,0.4);" src="https://images.unsplash.com/photo-1613243555988-441166d4d6fd?auto=format&fit=crop&w=120&q=80" alt="Card Alternative Tier 1">
-        </div>
-        <div style="font-size: 16px; font-weight: 600; color: #ffffff; padding-left: 20px; padding-right: 40px; white-space: nowrap;">
-          on All Global Bookings
-        </div>
-        <div style="display: flex; align-items: center; gap: 12px; margin-left: auto;">
-          <div style="background-color: #ffffff; color: #000000; padding: 10px 24px; border-radius: 30px; font-size: 13px; font-weight: 500; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
-            Use Code: <span style="font-weight: 800;">TRAVEL50</span>
-          </div>
-          <span style="font-size: 9px; color: rgba(255, 255, 255, 0.5); white-space: nowrap; font-weight: 500; margin-left: 4px;">*T&Cs apply</span>
-        </div>
-      </div>
-
-      <div class="rb-ads-slide-deck-node">
-        <div style="display: flex; align-items: center; gap: 8px;">
-          <span style="font-size: 20px; font-weight: 900; color: #ffffff; letter-spacing: -0.5px;">RAKBANK</span>
-          <span style="width: 1px; height: 32px; background-color: rgba(255, 255, 255, 0.3);"></span>
-          <div style="display: flex; flex-direction: column; color: #ffffff; line-height: 1.1;">
-            <span style="font-size: 16px; font-style: italic; font-weight: 700; font-family: 'Georgia', serif;">50 <span style="font-size: 10px; font-weight: normal; font-style: normal; font-family: sans-serif; opacity: 0.8;">years</span></span>
-            <span style="font-size: 9px; opacity: 0.75; font-weight: 500;">with you</span>
-          </div>
-        </div>
-        <div style="font-size: 20px; font-weight: 800; color: #ffffff; letter-spacing: -0.2px; padding: 0 32px;">
-          0% Easy Payment Plans
-        </div>
-        <div style="position: relative; width: 140px; height: 50px; display: flex; align-items: center; margin-left: 10px;">
-          <img style="width: 62px; height: 38px; object-fit: contain; border-radius: 2px; position: absolute; left: 0; top: 12px; transform: rotate(-6deg); z-index: 5; box-shadow: 0 4px 10px rgba(0,0,0,0.3);" src="https://images.unsplash.com/photo-1542435503-956c469947f6?auto=format&fit=crop&w=120&q=80" alt="Card Variant Tier 3">
-          <img style="width: 64px; height: 40px; object-fit: contain; border-radius: 2px; position: absolute; left: 24px; top: 6px; transform: rotate(-3deg); z-index: 6; box-shadow: 0 4px 12px rgba(0,0,0,0.35);" src="https://images.unsplash.com/photo-1589758438368-0ad531db3366?auto=format&fit=crop&w=120&q=80" alt="Card Variant Tier 2">
-          <img style="width: 66px; height: 42px; object-fit: contain; border-radius: 2px; position: absolute; left: 52px; top: 2px; z-index: 7; box-shadow: 0 4px 14px rgba(0,0,0,0.4);" src="https://images.unsplash.com/photo-1613243555988-441166d4d6fd?auto=format&fit=crop&w=120&q=80" alt="Card Variant Premium Tier 1">
-        </div>
-        <div style="font-size: 16px; font-weight: 600; color: #ffffff; padding-left: 20px; padding-right: 40px; white-space: nowrap;">
-          For Up To 12 Months
-        </div>
-        <div style="display: flex; align-items: center; gap: 12px; margin-left: auto;">
-          <div style="background-color: #ffffff; color: #000000; padding: 10px 24px; border-radius: 30px; font-size: 13px; font-weight: 500; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
-            Use Code: <span style="font-weight: 800;">PLAN50</span>
-          </div>
-          <span style="font-size: 9px; color: rgba(255, 255, 255, 0.5); white-space: nowrap; font-weight: 500; margin-left: 4px;">*T&Cs apply</span>
-        </div>
-      </div>
+		
+		
+		
 
     </div>
-  </div>
-</div>
-<!-- ads end -->
 
-
-   <!--  // verified supplier start  -->		
-	
-	<div style="max-width: 1440px; margin: 32px auto; width: 100%; padding: 0 24px; box-sizing: border-box; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;">
-  <div style="display: grid; grid-template-columns: 280px 1fr; background-color: #2b0d61; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.08); min-height: 240px; align-items: stretch; position: relative;">
-    
-    <div style="padding: 24px; display: flex; flex-direction: column; justify-content: center; background: linear-gradient(135deg, #37117a 0%, #220a4d 100%); color: #ffffff; min-width: 280px; box-sizing: border-box; z-index: 5;">
-      <h2 style="font-size: 26px; font-weight: 800; line-height: 1.2; margin: 0 0 12px 0; padding: 0; letter-spacing: -0.5px;">
-        Meet the <span style="color: #ffffff; background-color: #1e70cd; padding: 2px 6px; border-radius: 4px; font-size: 22px; display: inline-block; transform: skewX(-6deg); font-weight: 700; box-shadow: 0 2px 8px rgba(30,112,205,0.4);">Verified</span> <br>Suppliers with Us
-      </h2>
-      <p style="font-size: 12px; color: #cbd5e1; line-height: 1.5; margin: 0 0 20px 0; font-weight: 400;">
-        Explore the exhibitor lineup and trending products from the April 2026 shows.
-      </p>
-      <a href="#" style="align-self: flex-start; background-color: #ffffff; color: #2b0d61; text-decoration: none; font-size: 13px; font-weight: 700; padding: 8px 20px; border-radius: 4px; text-align: center; transition: background-color 0.2s; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
-        Explore Now
-      </a>
+    <div class="bottom-promo-wrapper">
+        <button class="promo-arrow-action left-dir" onclick="cyclePromo(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="promo-arrow-action right-dir" onclick="cyclePromo(1)"><i class="fa-solid fa-chevron-right"></i></button>
+        
+        <div class="promo-slider-track" id="promoTrackLine">
+            <div class="promo-slide-frame">
+                <div class="promo-branding-side">
+                    <div class="brand-logo-text">RAKBANK <span>50 years with you</span></div>
+                    <div class="brand-message-split"><strong>0% Interest</strong> Installments</div>
+                </div>
+                <div class="promo-mid-desc">For Up To 12 Months</div>
+                <div class="promo-code-terminal">
+                    <div class="code-pill">Use Code: ZERO50</div>
+                    <span class="ts-apply">*T&Cs apply</span>
+                </div>
+            </div>
+            <div class="promo-slide-frame">
+                <div class="promo-branding-side">
+                    <div class="brand-logo-text">RAKBANK <span>Corporate</span></div>
+                    <div class="brand-message-split"><strong>Instant Cashback</strong> Offers</div>
+                </div>
+                <div class="promo-mid-desc">On Enterprise Processing Plans</div>
+                <div class="promo-code-terminal">
+                    <div class="code-pill">Use Code: B2BMAX</div>
+                    <span class="ts-apply">*T&Cs apply</span>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <div class="supplier-carousel-container" style="position: relative; overflow: hidden; background-color: #2b0d61; display: flex; align-items: center; padding: 12px 8px 12px 0; box-sizing: border-box;">
-      
-      <style>
-       .supplier-carousel-container .nav-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 32px; height: 40px; background-color: rgba(15, 23, 42, 0.85); color: #ffffff; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: bold; z-index: 10; opacity: 0; /* Hidden by default */ transition: opacity 0.2s ease, background-color 0.15s; } .supplier-carousel-container:hover .nav-arrow { opacity: 1; /* Appears immediately on carousel hover */ } .supplier-carousel-container .nav-arrow:hover { background-color: #1e70cd; } .supplier-carousel-container .arrow-left { left: 4px; border-radius: 0 4px 4px 0; } .supplier-carousel-container .arrow-right { right: 12px; border-radius: 4px 0 0 4px; }
-        /* Smooth Infinite Sliding Track Animation */
-        @keyframes endlessTrackScroll {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
+    <script>
+        // Drawer toggle mechanics for smaller viewports
+        const drawerTrigger = document.getElementById('drawerTrigger');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+
+        drawerTrigger.addEventListener('click', () => {
+            mobileDrawer.classList.toggle('drawer-open');
+            const innerIcon = drawerTrigger.querySelector('i');
+            if(mobileDrawer.classList.contains('drawer-open')) {
+                innerIcon.className = "fa-solid fa-xmark";
+            } else {
+                innerIcon.className = "fa-solid fa-bars";
+            }
+        });
+
+        // Banner Track sliding execution logic
+        const heroTrack = document.getElementById('heroTrack');
+        const dotsList = document.querySelectorAll('.dot-node');
+        let activeIndex = 0;
+
+        function shiftToSlide(index) {
+            activeIndex = index;
+            heroTrack.style.transform = `translateX(-${activeIndex * 33.3333}%)`;
+            dotsList.forEach(node => node.classList.remove('active-state'));
+            dotsList[activeIndex].classList.add('active-state');
         }
-      </style>
 
-      <button type="button" class="nav-arrow arrow-left" aria-label="Slide Left">‹</button>
-      <button type="button" class="nav-arrow arrow-right" aria-label="Slide Right">›</button>
+        function runAutoLoop() {
+            activeIndex = (activeIndex + 1) % 3;
+            shiftToSlide(activeIndex);
+        }
+        let sliderTimer = setInterval(runAutoLoop, 5000);
 
-      <div style="display: flex; gap: 10px; width: max-content; animation: endlessTrackScroll 25s linear infinite; box-sizing: border-box;">
-        
-        <div style="width: 240px; background-color: #ffffff; border-radius: 6px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; flex-shrink: 0;">
-          <div>
-            <div style="display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px;">
-              <img style="width: 32px; height: 32px; object-fit: contain; border-radius: 4px; border: 1px solid #f1f5f9;" src="https://i.ibb.co/fzFSvZBf/logo.png" alt="Brand Logo">
-              <h3 style="font-size: 13px; font-weight: 700; color: #0f172a; line-height: 1.3; margin: 0; padding: 0;">Asian Creation Communication Co.,LTD</h3>
-            </div>
-            <div style="display: flex; gap: 8px; font-size: 11px; font-weight: 600; color: #1e70cd; margin-bottom: 6px; padding-left: 2px;">
-              <span>ODM</span> <span>OEM</span> <span>OBM</span>
-            </div>
-            <div style="display: flex; align-items: center; gap: 4px; font-size: 11px; color: #64748b; padding-left: 2px;">
-              <span style="font-size: 12px; line-height: 1;">📍</span>
-              <span>Phase 1: Hall 9 9B33</span>
-            </div>
-          </div>
-          <div style="margin-top: 12px; display: flex; justify-content: center; align-items: center; background-color: #f8fafc; border-radius: 4px; padding: 8px; height: 110px;">
-            <img style="max-height: 100%; max-width: 100%; object-fit: contain;" src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=180&q=80" alt="Exhibited Product Showcase">
-          </div>
-        </div>
+        // Promo Strip sliding workflow execution
+        const promoTrackLine = document.getElementById('promoTrackLine');
+        let activePromoIndex = 0;
 
-        <div style="width: 240px; background-color: #ffffff; border-radius: 6px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; flex-shrink: 0;">
-          <div>
-            <div style="display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px;">
-              <img style="width: 32px; height: 32px; object-fit: contain; border-radius: 4px; border: 1px solid #f1f5f9;" src="https://i.ibb.co/fzFSvZBf/logo.png" alt="Brand Logo">
-              <h3 style="font-size: 13px; font-weight: 700; color: #0f172a; line-height: 1.3; margin: 0; padding: 0;">Asian Creation Communication Co.,LTD</h3>
-            </div>
-            <div style="display: flex; gap: 8px; font-size: 11px; font-weight: 600; color: #1e70cd; margin-bottom: 6px; padding-left: 2px;">
-              <span>ODM</span> <span>OEM</span> <span>OBM</span>
-            </div>
-            <div style="display: flex; align-items: center; gap: 4px; font-size: 11px; color: #64748b; padding-left: 2px;">
-              <span style="font-size: 12px; line-height: 1;">📍</span>
-              <span>Phase 1: Hall 9 9B33</span>
-            </div>
-          </div>
-          <div style="margin-top: 12px; display: flex; justify-content: center; align-items: center; background-color: #f8fafc; border-radius: 4px; padding: 8px; height: 110px;">
-            <img style="max-height: 100%; max-width: 100%; object-fit: contain;" src="https://images.unsplash.com/photo-1546054454-aa26e2b734c7?auto=format&fit=crop&w=180&q=80" alt="Exhibited Product Showcase">
-          </div>
-        </div>
-
-        <div style="width: 240px; background-color: #ffffff; border-radius: 6px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; flex-shrink: 0;">
-          <div>
-            <div style="display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px;">
-              <img style="width: 32px; height: 32px; object-fit: contain; border-radius: 4px; border: 1px solid #f1f5f9;" src="https://i.ibb.co/fzFSvZBf/logo.png" alt="Brand Logo">
-              <h3 style="font-size: 13px; font-weight: 700; color: #0f172a; line-height: 1.3; margin: 0; padding: 0;">Asian Creation Communication Co.,LTD</h3>
-            </div>
-            <div style="display: flex; gap: 8px; font-size: 11px; font-weight: 600; color: #1e70cd; margin-bottom: 6px; padding-left: 2px;">
-              <span>ODM</span> <span>OEM</span> <span>OBM</span>
-            </div>
-            <div style="display: flex; align-items: center; gap: 4px; font-size: 11px; color: #64748b; padding-left: 2px;">
-              <span style="font-size: 12px; line-height: 1;">📍</span>
-              <span>Phase 1: Hall 9 9B33</span>
-            </div>
-          </div>
-          <div style="margin-top: 12px; display: flex; justify-content: center; align-items: center; background-color: #f8fafc; border-radius: 4px; padding: 8px; height: 110px;">
-            <img style="max-height: 100%; max-width: 100%; object-fit: contain;" src="https://images.unsplash.com/photo-1434494878577-86c23bcb06b9?auto=format&fit=crop&w=180&q=80" alt="Exhibited Product Showcase">
-          </div>
-        </div>
-
-        <div style="width: 240px; background-color: #ffffff; border-radius: 6px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; flex-shrink: 0;">
-          <div>
-            <div style="display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px;">
-              <img style="width: 32px; height: 32px; object-fit: contain; border-radius: 4px; border: 1px solid #f1f5f9;" src="https://i.ibb.co/fzFSvZBf/logo.png" alt="Brand Logo">
-              <h3 style="font-size: 13px; font-weight: 700; color: #0f172a; line-height: 1.3; margin: 0; padding: 0;">Asian Creation Communication Co.,LTD</h3>
-            </div>
-            <div style="display: flex; gap: 8px; font-size: 11px; font-weight: 600; color: #1e70cd; margin-bottom: 6px; padding-left: 2px;">
-              <span>ODM</span> <span>OEM</span> <span>OBM</span>
-            </div>
-            <div style="display: flex; align-items: center; gap: 4px; font-size: 11px; color: #64748b; padding-left: 2px;">
-              <span style="font-size: 12px; line-height: 1;">📍</span>
-              <span>Phase 1: Hall 9 9B33</span>
-            </div>
-          </div>
-          <div style="margin-top: 12px; display: flex; justify-content: center; align-items: center; background-color: #f8fafc; border-radius: 4px; padding: 8px; height: 110px;">
-            <img style="max-height: 100%; max-width: 100%; object-fit: contain;" src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=180&q=80" alt="Exhibited Product Showcase">
-          </div>
-        </div>
-
-        <div style="width: 240px; background-color: #ffffff; border-radius: 6px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; flex-shrink: 0;">
-          <div>
-            <div style="display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px;">
-              <img style="width: 32px; height: 32px; object-fit: contain; border-radius: 4px; border: 1px solid #f1f5f9;" src="https://i.ibb.co/fzFSvZBf/logo.png" alt="Brand Logo">
-              <h3 style="font-size: 13px; font-weight: 700; color: #0f172a; line-height: 1.3; margin: 0; padding: 0;">Asian Creation Communication Co.,LTD</h3>
-            </div>
-            <div style="display: flex; gap: 8px; font-size: 11px; font-weight: 600; color: #1e70cd; margin-bottom: 6px; padding-left: 2px;">
-              <span>ODM</span> <span>OEM</span> <span>OBM</span>
-            </div>
-            <div style="display: flex; align-items: center; gap: 4px; font-size: 11px; color: #64748b; padding-left: 2px;">
-              <span style="font-size: 12px; line-height: 1;">📍</span>
-              <span>Phase 1: Hall 9 9B33</span>
-            </div>
-          </div>
-          <div style="margin-top: 12px; display: flex; justify-content: center; align-items: center; background-color: #f8fafc; border-radius: 4px; padding: 8px; height: 110px;">
-            <img style="max-height: 100%; max-width: 100%; object-fit: contain;" src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=180&q=80" alt="Exhibited Product Showcase">
-          </div>
-        </div>
-
-        <div style="width: 240px; background-color: #ffffff; border-radius: 6px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; flex-shrink: 0;">
-          <div>
-            <div style="display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px;">
-              <img style="width: 32px; height: 32px; object-fit: contain; border-radius: 4px; border: 1px solid #f1f5f9;" src="https://i.ibb.co/fzFSvZBf/logo.png" alt="Brand Logo">
-              <h3 style="font-size: 13px; font-weight: 700; color: #0f172a; line-height: 1.3; margin: 0; padding: 0;">Asian Creation Communication Co.,LTD</h3>
-            </div>
-            <div style="display: flex; gap: 8px; font-size: 11px; font-weight: 600; color: #1e70cd; margin-bottom: 6px; padding-left: 2px;">
-              <span>ODM</span> <span>OEM</span> <span>OBM</span>
-            </div>
-            <div style="display: flex; align-items: center; gap: 4px; font-size: 11px; color: #64748b; padding-left: 2px;">
-              <span style="font-size: 12px; line-height: 1;">📍</span>
-              <span>Phase 1: Hall 9 9B33</span>
-            </div>
-          </div>
-          <div style="margin-top: 12px; display: flex; justify-content: center; align-items: center; background-color: #f8fafc; border-radius: 4px; padding: 8px; height: 110px;">
-            <img style="max-height: 100%; max-width: 100%; object-fit: contain;" src="https://images.unsplash.com/photo-1546054454-aa26e2b734c7?auto=format&fit=crop&w=180&q=80" alt="Exhibited Product Showcase">
-          </div>
-        </div>
-
-        <div style="width: 240px; background-color: #ffffff; border-radius: 6px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; flex-shrink: 0;">
-          <div>
-            <div style="display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px;">
-              <img style="width: 32px; height: 32px; object-fit: contain; border-radius: 4px; border: 1px solid #f1f5f9;" src="https://i.ibb.co/fzFSvZBf/logo.png" alt="Brand Logo">
-              <h3 style="font-size: 13px; font-weight: 700; color: #0f172a; line-height: 1.3; margin: 0; padding: 0;">Asian Creation Communication Co.,LTD</h3>
-            </div>
-            <div style="display: flex; gap: 8px; font-size: 11px; font-weight: 600; color: #1e70cd; margin-bottom: 6px; padding-left: 2px;">
-              <span>ODM</span> <span>OEM</span> <span>OBM</span>
-            </div>
-            <div style="display: flex; align-items: center; gap: 4px; font-size: 11px; color: #64748b; padding-left: 2px;">
-              <span style="font-size: 12px; line-height: 1;">📍</span>
-              <span>Phase 1: Hall 9 9B33</span>
-            </div>
-          </div>
-          <div style="margin-top: 12px; display: flex; justify-content: center; align-items: center; background-color: #f8fafc; border-radius: 4px; padding: 8px; height: 110px;">
-            <img style="max-height: 100%; max-width: 100%; object-fit: contain;" src="https://images.unsplash.com/photo-1434494878577-86c23bcb06b9?auto=format&fit=crop&w=180&q=80" alt="Exhibited Product Showcase">
-          </div>
-        </div>
-
-        <div style="width: 240px; background-color: #ffffff; border-radius: 6px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; flex-shrink: 0;">
-          <div>
-            <div style="display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px;">
-              <img style="width: 32px; height: 32px; object-fit: contain; border-radius: 4px; border: 1px solid #f1f5f9;" src="https://i.ibb.co/fzFSvZBf/logo.png" alt="Brand Logo">
-              <h3 style="font-size: 13px; font-weight: 700; color: #0f172a; line-height: 1.3; margin: 0; padding: 0;">Asian Creation Communication Co.,LTD</h3>
-            </div>
-            <div style="display: flex; gap: 8px; font-size: 11px; font-weight: 600; color: #1e70cd; margin-bottom: 6px; padding-left: 2px;">
-              <span>ODM</span> <span>OEM</span> <span>OBM</span>
-            </div>
-            <div style="display: flex; align-items: center; gap: 4px; font-size: 11px; color: #64748b; padding-left: 2px;">
-              <span style="font-size: 12px; line-height: 1;">📍</span>
-              <span>Phase 1: Hall 9 9B33</span>
-            </div>
-          </div>
-          <div style="margin-top: 12px; display: flex; justify-content: center; align-items: center; background-color: #f8fafc; border-radius: 4px; padding: 8px; height: 110px;">
-            <img style="max-height: 100%; max-width: 100%; object-fit: contain;" src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=180&q=80" alt="Exhibited Product Showcase">
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </div>
-</div>
-<!--  // verified supplier end  -->		
-
- 
-  
-  
-  
- <!--  decoratin lighting start  -->	 
-   
-  <div style="margin: 32px auto; width: 100%; padding: 0 24px; box-sizing: border-box; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;">
-  
-  <h2 style="font-size: 20px; font-weight: 700; color: #000000; margin: 0 0 20px 0; padding: 0; letter-spacing: -0.3px;"> Decoration & Lighting</h2>
-  
-  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; box-sizing: border-box;">
-    
-    <div class="lighting-product-card" style="background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; position: relative; box-sizing: border-box; transition: box-shadow 0.2s ease;">
-      <style>
-        .lighting-product-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
-        .video-container-overlay:hover .css-play-button { transform: translate(-50%, -50%) scale(1.15); background-color: #1e70cd; }
-      </style>
-      
-      <div>
-        <div class="video-container-overlay" style="width: 100%; height: 160px; background-color: #f8fafc; border-radius: 6px; position: relative; overflow: hidden; margin-bottom: 12px; cursor: pointer;">
-          <img style="width: 100%; height: 100%; object-fit: cover;" src="https://images.unsplash.com/photo-1543248939-ff40856f65d4?auto=format&fit=crop&w=300&q=80" alt="Custom Staircase Chandelier">
-          
-          <span style="position: absolute; top: 8px; left: 8px; background-color: rgba(15, 23, 42, 0.6); color: #ffffff; font-size: 11px; font-weight: 500; padding: 3px 8px; border-radius: 4px; backdrop-filter: blur(2px);">Beijing</span>
-          
-          <div class="css-play-button" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 36px; height: 36px; background-color: rgba(0, 0, 0, 0.7); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.2s ease; box-shadow: 0 2px 8px rgba(0,0,0,0.2);">
-            <span style="content: ''; display: inline-block; width: 0; height: 0; border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-left: 10px solid #ffffff; margin-left: 3px;"></span>
-          </div>
-        </div>
-
-        <h3 style="font-size: 13px; font-weight: 600; color: #1e293b; line-height: 1.4; margin: 0 0 6px 0; padding: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 36px;">
-          Custom Staircase Chandelier
-        </h3>
-        
-        <div style="font-size: 14px; font-weight: 700; color: #ef4444; margin-bottom: 4px;">AED 38</div>
-        <div style="font-size: 11px; color: #64748b; margin-bottom: 8px;">Min. order: 1 piece</div>
-      </div>
-
-      <div style="border-top: 1px solid #f1f5f9; padding-top: 10px; margin-top: 4px;">
-        <div style="display: flex; align-items: center; gap: 4px; font-size: 11px; color: #1e70cd; font-weight: 500; margin-bottom: 10px; flex-wrap: wrap;">
-          <span style="width: 14px; height: 10px; background: linear-gradient(to bottom, #FF0000 33.3%, #ffffff 33.3%, #ffffff 66.6%, #000000 66.6%); position: relative; display: inline-block; border: 1px solid rgba(0,0,0,0.1);"><span style="content: ''; position: absolute; top: 0; left: 0; width: 25%; height: 100%; background-color: #00732F;"></span></span>
-          <span style="font-weight: 700; color: #ef4444;">6yrs</span>
-          <span style="color: #475569;">CN Polarux Lighting</span>
-        </div>
-        
-        <a href="#" style="display: block; width: 100%; text-align: center; border: 1px solid #cbd5e1; border-radius: 20px; color: #334155; text-decoration: none; font-size: 12px; font-weight: 600; padding: 6px 0; transition: all 0.15s ease; background-color: #ffffff;">
-          Contact Supplier
-        </a>
-      </div>
-    </div>
-	
-
-    <div class="lighting-product-card" style="background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; position: relative; box-sizing: border-box; transition: box-shadow 0.2s ease;">
-      <div>
-        <div class="video-container-overlay" style="width: 100%; height: 160px; background-color: #f8fafc; border-radius: 6px; position: relative; overflow: hidden; margin-bottom: 12px; cursor: pointer;">
-          <img style="width: 100%; height: 100%; object-fit: cover;" src="https://images.unsplash.com/photo-1543248939-ff40856f65d4?auto=format&fit=crop&w=300&q=80" alt="Custom Staircase Chandelier">
-          <span style="position: absolute; top: 8px; left: 8px; background-color: rgba(15, 23, 42, 0.6); color: #ffffff; font-size: 11px; font-weight: 500; padding: 3px 8px; border-radius: 4px; backdrop-filter: blur(2px);">Beijing</span>
-          <div class="css-play-button" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 36px; height: 36px; background-color: rgba(0, 0, 0, 0.7); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.2);"><span style="content: ''; display: inline-block; width: 0; height: 0; border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-left: 10px solid #ffffff; margin-left: 3px;"></span></div>
-        </div>
-        <h3 style="font-size: 13px; font-weight: 600; color: #1e293b; line-height: 1.4; margin: 0 0 6px 0; padding: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 36px;">Custom Staircase Chandelier</h3>
-        <div style="font-size: 14px; font-weight: 700; color: #ef4444; margin-bottom: 4px;">AED 48</div>
-        <div style="font-size: 11px; color: #64748b; margin-bottom: 8px;">Min. order: 1 piece</div>
-      </div>
-      <div style="border-top: 1px solid #f1f5f9; padding-top: 10px; margin-top: 4px;">
-        <div style="display: flex; align-items: center; gap: 4px; font-size: 11px; color: #1e70cd; font-weight: 500; margin-bottom: 10px; flex-wrap: wrap;">
-          <span style="width: 14px; height: 10px; background: linear-gradient(to bottom, #FF0000 33.3%, #ffffff 33.3%, #ffffff 66.6%, #000000 66.6%); position: relative; display: inline-block; border: 1px solid rgba(0,0,0,0.1);"><span style="content: ''; position: absolute; top: 0; left: 0; width: 25%; height: 100%; background-color: #00732F;"></span></span>
-          <span style="font-weight: 700; color: #ef4444;">6yrs</span>
-          <span style="color: #475569;">CN Polarux Lighting</span>
-        </div>
-        <a href="#" style="display: block; width: 100%; text-align: center; border: 1px solid #cbd5e1; border-radius: 20px; color: #334155; text-decoration: none; font-size: 12px; font-weight: 600; padding: 6px 0; background-color: #ffffff;">Contact Supplier</a>
-      </div>
-    </div>
-	
-
-    <div class="lighting-product-card" style="background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; position: relative; box-sizing: border-box; transition: box-shadow 0.2s ease;">
-      <div>
-        <div class="video-container-overlay" style="width: 100%; height: 160px; background-color: #f8fafc; border-radius: 6px; position: relative; overflow: hidden; margin-bottom: 12px; cursor: pointer;">
-          <img style="width: 100%; height: 100%; object-fit: cover;" src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=300&q=80" alt="Adjustable Floor Reading Lamp">
-          
-          <span style="position: absolute; top: 8px; left: 8px; background-color: rgba(15, 23, 42, 0.6); color: #ffffff; font-size: 11px; font-weight: 500; padding: 3px 8px; border-radius: 4px; backdrop-filter: blur(2px);">Shanghai</span>
-          
-          <div class="css-play-button" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 36px; height: 36px; background-color: rgba(0, 0, 0, 0.7); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.2);"><span style="content: ''; display: inline-block; width: 0; height: 0; border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-left: 10px solid #ffffff; margin-left: 3px;"></span></div>
-        </div>
-
-        <h3 style="font-size: 13px; font-weight: 600; color: #1e293b; line-height: 1.4; margin: 0 0 6px 0; padding: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 36px;">
-          Adjustable Floor Reading Lamp
-        </h3>
-        
-        <div style="font-size: 14px; font-weight: 700; color: #ef4444; margin-bottom: 4px;">AED 25</div>
-        <div style="font-size: 11px; color: #64748b; margin-bottom: 8px;">Min. order: 2 pieces</div>
-      </div>
-
-      <div style="border-top: 1px solid #f1f5f9; padding-top: 10px; margin-top: 4px;">
-        <div style="display: flex; align-items: center; gap: 4px; font-size: 11px; color: #1e70cd; font-weight: 500; margin-bottom: 10px; flex-wrap: wrap;">
-          <span style="width: 14px; height: 10px; background: linear-gradient(to bottom, #FF0000 33.3%, #ffffff 33.3%, #ffffff 66.6%, #000000 66.6%); position: relative; display: inline-block; border: 1px solid rgba(0,0,0,0.1);"><span style="content: ''; position: absolute; top: 0; left: 0; width: 25%; height: 100%; background-color: #00732F;"></span></span>
-          <span style="font-weight: 700; color: #ef4444;">7yrs</span>
-          <span style="color: #475569;">CN HomeGlow Ltd.</span>
-        </div>
-        
-        <a href="#" style="display: block; width: 100%; text-align: center; border: 1px solid #cbd5e1; border-radius: 20px; color: #334155; text-decoration: none; font-size: 12px; font-weight: 600; padding: 6px 0; background-color: #ffffff;">
-          Contact Supplier
-        </a>
-      </div>
-    </div>
-
-    <div class="lighting-product-card" style="background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; position: relative; box-sizing: border-box; transition: box-shadow 0.2s ease;">
-      <div>
-        <div class="video-container-overlay" style="width: 100%; height: 160px; background-color: #f8fafc; border-radius: 6px; position: relative; overflow: hidden; margin-bottom: 12px; cursor: pointer;">
-          <img style="width: 100%; height: 100%; object-fit: cover;" src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=300&q=80" alt="Adjustable Floor Reading Lamp">
-          <span style="position: absolute; top: 8px; left: 8px; background-color: rgba(15, 23, 42, 0.6); color: #ffffff; font-size: 11px; font-weight: 500; padding: 3px 8px; border-radius: 4px; backdrop-filter: blur(2px);">Shanghai</span>
-          <div class="css-play-button" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 36px; height: 36px; background-color: rgba(0, 0, 0, 0.7); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.2);"><span style="content: ''; display: inline-block; width: 0; height: 0; border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-left: 10px solid #ffffff; margin-left: 3px;"></span></div>
-        </div>
-        <h3 style="font-size: 13px; font-weight: 600; color: #1e293b; line-height: 1.4; margin: 0 0 6px 0; padding: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 36px;">Adjustable Floor Reading Lamp</h3>
-        <div style="font-size: 14px; font-weight: 700; color: #ef4444; margin-bottom: 4px;">AED 18</div>
-        <div style="font-size: 11px; color: #64748b; margin-bottom: 8px;">Min. order: 2 pieces</div>
-      </div>
-      <div style="border-top: 1px solid #f1f5f9; padding-top: 10px; margin-top: 4px;">
-        <div style="display: flex; align-items: center; gap: 4px; font-size: 11px; color: #1e70cd; font-weight: 500; margin-bottom: 10px; flex-wrap: wrap;">
-          <span style="width: 14px; height: 10px; background: linear-gradient(to bottom, #FF0000 33.3%, #ffffff 33.3%, #ffffff 66.6%, #000000 66.6%); position: relative; display: inline-block; border: 1px solid rgba(0,0,0,0.1);"><span style="content: ''; position: absolute; top: 0; left: 0; width: 25%; height: 100%; background-color: #00732F;"></span></span>
-          <span style="font-weight: 700; color: #ef4444;">7yrs</span>
-          <span style="color: #475569;">CN HomeGlow Ltd.</span>
-        </div>
-        <a href="#" style="display: block; width: 100%; text-align: center; border: 1px solid #cbd5e1; border-radius: 20px; color: #334155; text-decoration: none; font-size: 12px; font-weight: 600; padding: 6px 0; background-color: #ffffff;">Contact Supplier</a>
-      </div>
-    </div>
-	
-	
-    <div class="lighting-product-card" style="background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; position: relative; box-sizing: border-box; transition: box-shadow 0.2s ease;">
-      <div>
-        <div class="video-container-overlay" style="width: 100%; height: 160px; background-color: #f8fafc; border-radius: 6px; position: relative; overflow: hidden; margin-bottom: 12px; cursor: pointer;">
-          <img style="width: 100%; height: 100%; object-fit: cover;" src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=300&q=80" alt="Adjustable Floor Reading Lamp">
-          <span style="position: absolute; top: 8px; left: 8px; background-color: rgba(15, 23, 42, 0.6); color: #ffffff; font-size: 11px; font-weight: 500; padding: 3px 8px; border-radius: 4px; backdrop-filter: blur(2px);">Shanghai</span>
-          <div class="css-play-button" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 36px; height: 36px; background-color: rgba(0, 0, 0, 0.7); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.2);"><span style="content: ''; display: inline-block; width: 0; height: 0; border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-left: 10px solid #ffffff; margin-left: 3px;"></span></div>
-        </div>
-        <h3 style="font-size: 13px; font-weight: 600; color: #1e293b; line-height: 1.4; margin: 0 0 6px 0; padding: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 36px;">Adjustable Floor Reading Lamp</h3>
-        <div style="font-size: 14px; font-weight: 700; color: #ef4444; margin-bottom: 4px;">AED 23</div>
-        <div style="font-size: 11px; color: #64748b; margin-bottom: 8px;">Min. order: 2 pieces</div>
-      </div>
-      <div style="border-top: 1px solid #f1f5f9; padding-top: 10px; margin-top: 4px;">
-        <div style="display: flex; align-items: center; gap: 4px; font-size: 11px; color: #1e70cd; font-weight: 500; margin-bottom: 10px; flex-wrap: wrap;">
-          <span style="width: 14px; height: 10px; background: linear-gradient(to bottom, #FF0000 33.3%, #ffffff 33.3%, #ffffff 66.6%, #000000 66.6%); position: relative; display: inline-block; border: 1px solid rgba(0,0,0,0.1);"><span style="content: ''; position: absolute; top: 0; left: 0; width: 25%; height: 100%; background-color: #00732F;"></span></span>
-          <span style="font-weight: 700; color: #ef4444;">7yrs</span>
-          <span style="color: #475569;">CN HomeGlow Ltd.</span>
-        </div>
-        <a href="#" style="display: block; width: 100%; text-align: center; border: 1px solid #cbd5e1; border-radius: 20px; color: #334155; text-decoration: none; font-size: 12px; font-weight: 600; padding: 6px 0; background-color: #ffffff;">Contact Supplier</a>
-      </div>
-    </div>
-	
-	
-   </div>
-
-
-
-
-
-      </div>
-
-
-  <!--  decoration light end  -->	
-
-
-  <!--  New Product start -->	 
-
-  
- 
-  <!-- New Product  end  -->	
-
-
-
-  
-  
-
-
+        function cyclePromo(direction) {
+            activePromoIndex = (activePromoIndex + direction + 2) % 2;
+            promoTrackLine.style.transform = `translateX(-${activePromoIndex * 50}%)`;
+        }
+    </script>
 </body>
 </html>
